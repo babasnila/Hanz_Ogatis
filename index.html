@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hanz Ogatis — Web & Mobile Developer | BSIT Internship Portfolio</title>
+  <title>Hanz Ogatis | Data Analyst Portfolio</title>
 
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -41,6 +41,111 @@
   </script>
 
   <style>
+    /* Clean editorial portfolio redesign */
+    body { background: #f5f6f8; color: #111318; font-family: 'Inter', sans-serif; }
+    body > header:not(.redesign-header), body > section:not(.redesign-section) { display: none !important; }
+    .redesign-header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.94); border-bottom: 1px solid #e4e7ec; backdrop-filter: blur(14px); }
+    .redesign-wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .redesign-nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .redesign-brand { color: #111318; font: 800 26px 'Plus Jakarta Sans', sans-serif; letter-spacing: -.07em; }
+    .redesign-brand span { color: #145cff; }
+    .redesign-links { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); }
+    .redesign-links a { color: #4a4d55; font-size: 12px; font-weight: 700; text-transform: uppercase; transition: color .2s; }
+    .redesign-links a:hover { color: #145cff; }
+    .redesign-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 19px; border: 0; background: #145cff; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; transition: background .2s, transform .2s; }
+    .redesign-button:hover { background: #0849db; transform: translateY(-1px); }
+    .redesign-section { padding: 86px 0; background: #f5f6f8; }
+    .redesign-kicker { color: #145cff; font: 800 11px 'Inter', sans-serif; letter-spacing: .13em; text-transform: uppercase; }
+    .redesign-title { margin: 12px 0 18px; color: #101116; font: 800 clamp(36px, 6vw, 68px)/.99 'Plus Jakarta Sans', sans-serif; letter-spacing: -.065em; }
+    .redesign-copy { max-width: 570px; color: #626671; font-size: 15px; line-height: 1.8; }
+    .redesign-hero { padding: 56px 0 64px; overflow: hidden; }
+    .redesign-hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 52px; }
+    .redesign-hero .redesign-title { max-width: 680px; }
+    .redesign-title .accent { color: #145cff; }
+    .redesign-hero-actions { display: flex; align-items: center; gap: 22px; margin-top: 26px; }
+    .redesign-text-link { padding: 0; border: 0; background: transparent; color: #111318; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; cursor: pointer; }
+    .redesign-photo-wrap { position: relative; justify-self: end; width: min(100%, 420px); height: 430px; background: #145cff; }
+    .redesign-photo-wrap img { position: absolute; inset: 16px 16px 0 0; width: calc(100% - 16px); height: calc(100% - 16px); object-fit: cover; object-position: center 17%; }
+    .redesign-photo-label { position: absolute; z-index: 2; left: -28px; bottom: 24px; padding: 12px 16px; background: white; color: #111318; box-shadow: 0 12px 28px #11131820; font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .redesign-statbar { padding: 24px 0; background: #101116; color: white; }
+    .redesign-stats { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .redesign-stat { padding: 8px 22px; border-right: 1px solid #ffffff30; }
+    .redesign-stat:first-child { padding-left: 0; }
+    .redesign-stat:last-child { border: 0; }
+    .redesign-stat strong { display: block; color: #2b6dff; font: 800 20px 'Plus Jakarta Sans', sans-serif; }
+    .redesign-stat span { display: block; margin-top: 5px; color: #f4f5f8; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    .redesign-heading-row { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 30px; }
+    .redesign-heading { margin: 8px 0 0; font: 800 clamp(30px, 4vw, 44px)/1.05 'Plus Jakarta Sans',sans-serif; letter-spacing: -.055em; }
+    .redesign-heading .accent { color: #145cff; }
+    .redesign-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .redesign-filters .filter-btn { padding: 9px 13px; border: 1px solid #d9dce2; background: white; color: #4a4d55; font-size: 10px; font-weight: 800; text-transform: uppercase; cursor: pointer; }
+    .redesign-filters .filter-btn.bg-cobalt { border-color: #145cff; background: #145cff; color: white; }
+    .redesign-projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .redesign-project { overflow: hidden; border: 1px solid #e2e5ea; background: white; transition: transform .2s, box-shadow .2s; }
+    .redesign-project:hover { transform: translateY(-4px); box-shadow: 0 16px 35px #11131812; }
+    .redesign-project-art { height: 190px; padding: 20px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg,#eaf0ff,#bed2ff); }
+    .redesign-project-art.dark { background: linear-gradient(135deg,#111a2d,#1761ee); }
+    .redesign-project-art.slate { background: linear-gradient(135deg,#dce7f4,#9ab7d4); }
+    .redesign-screen { width: 88%; padding: 15px; background: #fff; box-shadow: 0 12px 30px #07142b40; }
+    .redesign-screen-top { display: flex; justify-content: space-between; margin-bottom: 12px; color: #20232a; font-size: 9px; font-weight: 800; }
+    .redesign-screen-bars { display: grid; grid-template-columns: repeat(3,1fr); gap: 7px; }
+    .redesign-screen-bars i { display: block; height: 58px; background: linear-gradient(180deg,#dfe9ff,#edf1f8); border-bottom: 3px solid #145cff; }
+    .redesign-project-body { padding: 18px 20px 20px; }
+    .redesign-project-body h3 { margin: 7px 0; color: #111318; font: 800 17px/1.25 'Plus Jakarta Sans',sans-serif; letter-spacing: -.03em; }
+    .redesign-project-body p { min-height: 70px; margin: 8px 0 15px; color: #666a74; font-size: 12px; line-height: 1.65; }
+    .redesign-project-body .devx-link { padding: 0 0 4px; border: 0; border-bottom: 1px solid #ccd1da; background: none; color: #111318; font-size: 10px; cursor: pointer; }
+    .redesign-services { display: grid; grid-template-columns: .85fr 1.5fr; gap: 26px; align-items: stretch; }
+    .redesign-services-intro { min-height: 225px; display: flex; flex-direction: column; justify-content: space-between; padding: 28px; background: #145cff; color: white; }
+    .redesign-services-intro h2 { margin: 0; font: 800 36px/1 'Plus Jakarta Sans',sans-serif; letter-spacing: -.06em; }
+    .redesign-service-grid { display: grid; grid-template-columns: repeat(2,1fr); border-top: 1px solid #dfe2e8; border-left: 1px solid #dfe2e8; }
+    .redesign-service { padding: 22px; border-right: 1px solid #dfe2e8; border-bottom: 1px solid #dfe2e8; }
+    .redesign-service h3 { margin: 0 0 8px; font: 800 13px 'Plus Jakarta Sans',sans-serif; text-transform: uppercase; }
+    .redesign-service p { margin: 0; color: #696d77; font-size: 11px; line-height: 1.6; }
+    .redesign-about { display: grid; grid-template-columns: 1fr .75fr 1fr; align-items: center; gap: 30px; }
+    .redesign-about-photo { width: 100%; height: 290px; object-fit: cover; object-position: center 16%; }
+    .redesign-about h2 { margin: 10px 0 14px; font: 800 clamp(28px,3.3vw,40px)/1.08 'Plus Jakarta Sans',sans-serif; letter-spacing: -.055em; }
+    .redesign-about p { color: #656974; font-size: 12px; line-height: 1.8; }
+    .redesign-skill-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .redesign-chip { padding: 8px 10px; border: 1px solid #d9dce3; background: white; color: #343740; font-size: 10px; font-weight: 700; }
+    .redesign-skill-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 0 14px; }
+    .redesign-skill-card { flex: 0 0 min(270px, 78vw); min-height: 185px; padding: 22px; border: 1px solid #e0e3e9; background: white; scroll-snap-align: start; }
+    .redesign-skill-card h3 { margin: 15px 0 7px; font: 800 16px 'Plus Jakarta Sans',sans-serif; }
+    .redesign-skill-card p { margin: 0; color: #666a74; font-size: 11px; line-height: 1.65; }
+    .redesign-cert-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 15px; }
+    .redesign-cert-grid .devx-card { border: 1px solid #e0e3e9; background: white; color: #111318; box-shadow: none; }
+    .redesign-cert-grid .text-white { color: #111318 !important; }
+    .redesign-cert-grid .text-slateBody { color: #666a74 !important; }
+    .redesign-contact { background: #101116; color: white; }
+    .redesign-contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 55px; }
+    .redesign-contact h2 { margin: 12px 0 14px; font: 800 clamp(34px,4vw,48px)/1.03 'Plus Jakarta Sans',sans-serif; letter-spacing: -.055em; }
+    .redesign-contact p { color: #b8bdc8; font-size: 13px; line-height: 1.75; }
+    .redesign-contact form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .redesign-contact form label { display: block; margin: 0 0 6px; color: #e8eaf0; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+    .redesign-contact form input, .redesign-contact form select, .redesign-contact form textarea { width: 100%; padding: 11px 12px; border: 1px solid #393c45; border-radius: 0; background: #191b22; color: white; font: 12px 'Inter',sans-serif; }
+    .redesign-contact form textarea, .redesign-contact .form-wide { grid-column: 1 / -1; }
+    .redesign-footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 24px; margin-top: 42px; border-top: 1px solid #353740; color: #9da2ae; font-size: 10px; }
+    @media (max-width: 760px) {
+      .redesign-wrap { width: min(100% - 32px, 600px); }
+      .redesign-nav { min-height: 66px; flex-wrap: wrap; padding: 10px 0 4px; }
+      .redesign-links { display: flex; order: 3; width: 100%; justify-content: space-between; gap: 18px; overflow-x: auto; padding: 4px 0 8px; }
+      .redesign-links a { white-space: nowrap; font-size: 10px; }
+      .redesign-button { padding: 10px 12px; }
+      .redesign-hero { padding: 42px 0; }
+      .redesign-hero-grid, .redesign-services, .redesign-about, .redesign-contact-grid { grid-template-columns: 1fr; gap: 28px; }
+      .redesign-photo-wrap { justify-self: center; height: 360px; width: min(100%, 360px); }
+      .redesign-photo-label { left: -8px; }
+      .redesign-stats { grid-template-columns: repeat(2,1fr); row-gap: 16px; }
+      .redesign-stat:nth-child(2) { border-right: 0; }
+      .redesign-stat:nth-child(3) { padding-left: 0; }
+      .redesign-projects { grid-template-columns: 1fr; }
+      .redesign-heading-row { display: block; }
+      .redesign-filters { margin-top: 18px; }
+      .redesign-about-photo { max-width: 370px; height: 330px; }
+      .redesign-cert-grid { grid-template-columns: 1fr; }
+      .redesign-contact form { grid-template-columns: 1fr; }
+      .redesign-contact form textarea, .redesign-contact .form-wide { grid-column: auto; }
+      .redesign-footer { align-items: flex-start; flex-direction: column; }
+    }
     /* Base Aesthetic Rules & Custom Scrollbars */
     body {
       background-color: #14171D;
@@ -133,6 +238,129 @@
   </style>
 </head>
 <body class="antialiased selection:bg-cobalt selection:text-white">
+
+  <header class="redesign-header">
+    <div class="redesign-wrap redesign-nav">
+      <a href="#home" class="redesign-brand" aria-label="Hanz Ogatis home">H<span>.</span></a>
+      <nav class="redesign-links" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#projects">Portfolio</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="redesign-button">Let’s Talk <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="redesign-section redesign-hero">
+      <div class="redesign-wrap redesign-hero-grid">
+        <div>
+          <div class="redesign-kicker">Data Analyst · BSIT Student</div>
+          <h1 class="redesign-title">I’m Hanz,<br /><span class="accent">Data Analyst</span></h1>
+          <p class="redesign-copy">I turn information into clear insights and practical solutions. I’m a BSIT student interested in data analysis, reporting, and helping people solve technical problems.</p>
+          <div class="redesign-hero-actions">
+            <a href="#projects" class="redesign-button">View My Work <span aria-hidden="true">↗</span></a>
+            <button id="openResumeModalBtn" type="button" class="redesign-text-link">View résumé</button>
+          </div>
+        </div>
+        <div class="redesign-photo-wrap">
+          <img src="images/profile.jpg.jpg" alt="Portrait of Hanz Wilchard C. Ogatis" />
+          <span class="redesign-photo-label">Data Analyst · Antique, PH</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="redesign-statbar">
+      <div class="redesign-wrap redesign-stats">
+        <div class="redesign-stat"><strong>01</strong><span>Data Analysis</span></div>
+        <div class="redesign-stat"><strong>02</strong><span>Reports &amp; Insights</span></div>
+        <div class="redesign-stat"><strong>03</strong><span>Technical Support</span></div>
+        <div class="redesign-stat"><strong>04</strong><span>Information Systems</span></div>
+      </div>
+    </div>
+
+    <section id="projects" class="redesign-section">
+      <div class="redesign-wrap">
+        <div class="redesign-heading-row">
+          <div><div class="redesign-kicker">Selected Work</div><h2 class="redesign-heading">Featured <span class="accent">Projects</span></h2></div>
+          <div id="projectFilters" class="redesign-filters">
+            <button type="button" data-filter="all" class="filter-btn bg-cobalt">All</button>
+            <button type="button" data-filter="capstone" class="filter-btn">Capstone</button>
+            <button type="button" data-filter="web" class="filter-btn">Web Systems</button>
+            <button type="button" data-filter="mobile" class="filter-btn">Mobile</button>
+          </div>
+        </div>
+        <div id="projectsGrid" class="redesign-projects">
+          <article data-category="capstone web" class="project-card redesign-project">
+            <div class="redesign-project-art dark"><div class="redesign-screen"><div class="redesign-screen-top"><span>PHO SUPPLY PORTAL</span><span>LIVE DATA</span></div><div class="redesign-screen-bars"><i></i><i></i><i></i></div></div></div>
+            <div class="redesign-project-body"><div class="redesign-kicker">Health Data · Web System</div><h3>Pharmaceutical &amp; Vaccine Supply Chain System</h3><p>Inventory monitoring, demand forecasting, and facility mapping for health supply operations.</p><button type="button" onclick="openProjectModal('pho')" class="devx-link">View case study <span aria-hidden="true">↗</span></button></div>
+          </article>
+          <article data-category="web" class="project-card redesign-project">
+            <div class="redesign-project-art"><div class="redesign-screen"><div class="redesign-screen-top"><span>GOAXIS · MUNICIPAL</span><span>TRACKING</span></div><div class="redesign-screen-bars"><i></i><i></i><i></i></div></div></div>
+            <div class="redesign-project-body"><div class="redesign-kicker">Information Management · Web</div><h3>GoAxis Centralized Services Management</h3><p>Document routing, office workflows, reporting, and status tracking for municipal services.</p><button type="button" onclick="openProjectModal('goaxis')" class="devx-link">View case study <span aria-hidden="true">↗</span></button></div>
+          </article>
+          <article data-category="mobile" class="project-card redesign-project">
+            <div class="redesign-project-art slate"><div class="redesign-screen" style="max-width:190px"><div class="redesign-screen-top"><span>SEMS MOBILE</span><span>APP</span></div><div class="redesign-screen-bars"><i></i><i></i><i></i></div></div></div>
+            <div class="redesign-project-body"><div class="redesign-kicker">Mobile Application · Android</div><h3>Sports Equipment Management System</h3><p>Equipment tracking, booking coordination, and notifications for student-athletes and staff.</p><button type="button" onclick="openProjectModal('sems')" class="devx-link">View case study <span aria-hidden="true">↗</span></button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="redesign-section" style="padding-top:20px">
+      <div class="redesign-wrap redesign-services">
+        <div class="redesign-services-intro"><span aria-hidden="true">↗</span><h2>How I<br />Can Help</h2></div>
+        <div class="redesign-service-grid">
+          <article class="redesign-service"><h3>Data Analysis</h3><p>Organize and explore data to identify useful patterns and findings.</p></article>
+          <article class="redesign-service"><h3>Reports &amp; Visualization</h3><p>Present results through clear reports, charts, and dashboards.</p></article>
+          <article class="redesign-service"><h3>Technical Support</h3><p>Troubleshoot common software, device, and connectivity issues.</p></article>
+          <article class="redesign-service"><h3>Information Systems</h3><p>Support the design and improvement of practical digital workflows.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="redesign-section" style="padding-top:20px">
+      <div class="redesign-wrap redesign-about">
+        <div><div class="redesign-kicker">About Me</div><h2>Curious about data. Focused on useful solutions.</h2><p>I’m Hanz Wilchard C. Ogatis, a BSIT student at St. Anthony’s College in Antique. I’m building my experience in data analysis and technical support through academic and systems projects.</p><button id="openResumeModalBtnAlt" type="button" class="redesign-text-link" onclick="document.getElementById('openResumeModalBtn').click()">View résumé ↗</button></div>
+        <img class="redesign-about-photo" src="images/profile.jpg.jpg" alt="Hanz Wilchard C. Ogatis" />
+        <div><div class="redesign-kicker">Areas of Interest</div><div class="redesign-skill-list"><span class="redesign-chip">Data Analysis</span><span class="redesign-chip">Technical Support</span><span class="redesign-chip">SQL &amp; Databases</span><span class="redesign-chip">Excel</span><span class="redesign-chip">Data Visualization</span><span class="redesign-chip">Information Systems</span></div></div>
+      </div>
+    </section>
+
+    <section id="skills" class="redesign-section" style="padding-top:28px">
+      <div class="redesign-wrap">
+        <div class="redesign-heading-row"><div><div class="redesign-kicker">What I Do</div><h2 class="redesign-heading">Skills &amp; <span class="accent">Tools</span></h2></div><div class="flex gap-2"><button id="skillPrevBtn" type="button" aria-label="Previous skills" class="redesign-button">←</button><button id="skillNextBtn" type="button" aria-label="Next skills" class="redesign-button">→</button></div></div>
+        <div id="skillsTrack" class="redesign-skill-track">
+          <article class="redesign-skill-card"><div class="redesign-kicker">01 · Analysis</div><h3>Data Analyst</h3><p>Explore, organize, and summarize information to support sound decisions.</p></article>
+          <article class="redesign-skill-card"><div class="redesign-kicker">02 · Support</div><h3>Technical Support</h3><p>Help diagnose and resolve common computer, application, and network issues.</p></article>
+          <article class="redesign-skill-card"><div class="redesign-kicker">03 · Data</div><h3>SQL &amp; Databases</h3><p>Work with structured records, queries, and relational data.</p></article>
+          <article class="redesign-skill-card"><div class="redesign-kicker">04 · Reporting</div><h3>Excel &amp; Visualization</h3><p>Build organized spreadsheets, charts, and straightforward reports.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="certificates" class="redesign-section">
+      <div class="redesign-wrap">
+        <div class="redesign-heading-row"><div><div class="redesign-kicker">Credentials</div><h2 class="redesign-heading">Certificates &amp; <span class="accent">Achievements</span></h2></div><button id="openAddCertModalBtn" type="button" class="redesign-button">＋ Add Certificate</button></div>
+        <div id="certificatesGrid" class="redesign-cert-grid"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="redesign-section redesign-contact">
+      <div class="redesign-wrap">
+        <div class="redesign-contact-grid">
+          <div><div class="redesign-kicker">Get in Touch</div><h2>Let’s create something useful together.</h2><p>I’m interested in opportunities where I can contribute as a Data Analyst or provide technical support while continuing to grow my skills.</p><p><strong>Hanz Wilchard C. Ogatis</strong><br />San Jose, Antique, Philippines<br /><a href="https://github.com/babasnila" target="_blank" rel="noopener noreferrer" style="color:#6d98ff">github.com/babasnila</a></p></div>
+          <form id="internshipContactForm">
+            <div><label for="senderName">Your Name</label><input id="senderName" type="text" required placeholder="Your name" /></div>
+            <div><label for="senderCompany">Company / Organization</label><input id="senderCompany" type="text" required placeholder="Organization" /></div>
+            <div><label for="senderEmail">Email</label><input id="senderEmail" type="email" required placeholder="name@example.com" /></div>
+            <div><label for="internshipRole">Area of Interest</label><select id="internshipRole"><option>Data Analyst</option><option>Technical Support</option><option>Data &amp; Information Systems</option></select></div>
+            <div class="form-wide"><label for="senderMessage">Message</label><textarea id="senderMessage" rows="4" required placeholder="How can I help?"></textarea></div>
+            <div class="form-wide"><button type="submit" class="redesign-button">Send a Message ↗</button><div id="contactSuccessBanner" class="hidden" style="margin-top:12px;color:#91e5ad"><span id="contactSuccessText"></span></div></div>
+          </form>
+        </div>
+        <footer class="redesign-footer"><span>© 2026 Hanz Wilchard C. Ogatis</span><span>Data Analyst · Technical Support · Antique, Philippines</span></footer>
+      </div>
+    </section>
+  </main>
 
   <!-- =====================================================================
        1. TOP NAVIGATION BAR
@@ -1452,7 +1680,7 @@
         <div>
           <h3 class="font-display font-bold text-xs uppercase tracking-widest text-slate-500 mb-1.5">Career Objective</h3>
           <p class="text-sm text-slate-700 leading-relaxed">
-            Detail-oriented 4th-year BSIT student at St. Anthony’s College seeking a Software Development Internship where I can apply full-stack web engineering (Laravel, PHP, MySQL, JavaScript) and Android mobile development (Java, Firebase) skills to build scalable, user-centered production software.
+            Detail-oriented BSIT student at St. Anthony’s College seeking a Data Analyst or Technical Support opportunity where I can apply data analysis, reporting, database, and troubleshooting skills to solve practical problems.
           </p>
         </div>
 
