@@ -280,16 +280,16 @@
         <!-- CENTER COLUMN (4 cols on lg): Permanent Studio Developer Portrait -->
         <div class="lg:col-span-4 flex justify-center">
           <div class="relative w-full max-w-[340px] sm:max-w-[370px] aspect-[4/5] rounded-3xl overflow-hidden bg-bgSecondary border border-white/[0.08] shadow-2xl">
-            <!-- Permanent Portrait Image (renders profile.jpg from project root) -->
+            <!-- Permanent Portrait Image -->
             <img
               id="heroPortraitImg"
-              src="profile.jpg"
+              src="images/profile.jpg.jpg"
               alt="Hanz Wilchard C. Ogatis"
               class="hero-portrait-img contrast-105 brightness-95"
               onerror="this.classList.add('hidden'); document.getElementById('heroPortraitFallback').classList.remove('hidden');"
             />
 
-            <!-- Clean Fallback Monogram Visual (visible only if profile.jpg is missing) -->
+            <!-- Clean Fallback Monogram Visual (visible only if the portrait is missing) -->
             <div
               id="heroPortraitFallback"
               class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#1D2330] via-[#171B23] to-[#14171D]"
@@ -298,7 +298,7 @@
                 HO
               </div>
               <p class="font-display font-bold text-sm text-white mb-1">Hanz Wilchard C. Ogatis</p>
-              <p class="text-xs text-slateMuted font-mono">Save photo as profile.jpg</p>
+              <p class="text-xs text-slateMuted font-mono">Add your photo to images/profile.jpg.jpg</p>
             </div>
 
             <!-- Vignette Overlay for Seamless Blend into #14171D -->
