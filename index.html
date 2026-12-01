@@ -216,15 +216,16 @@
         <!-- CENTER COLUMN (4 cols on lg): High-contrast dark-studio developer portrait/illustration -->
         <div class="lg:col-span-4 flex justify-center">
           <div class="relative w-full max-w-[340px] sm:max-w-[370px] aspect-[4/5] rounded-3xl overflow-hidden bg-bgSecondary border border-white/[0.08] shadow-2xl group">
-            <!-- Custom Uploaded Photo Layer (hidden until uploaded) -->
+            <!-- Profile Photo -->
             <img
               id="heroCustomPhoto"
+              src="images/profile.jpg.jpg"
               alt="Hanz Wilchard C. Ogatis"
-              class="hidden w-full h-full object-cover object-top contrast-110 brightness-95"
+              class="w-full h-full object-cover object-top contrast-110 brightness-95"
             />
 
-            <!-- Default High-Contrast Dark-Studio Developer SVG Illustration -->
-            <div id="heroDefaultIllustration" class="w-full h-full flex items-end justify-center relative bg-gradient-to-b from-[#1D2330] via-[#171B23] to-[#14171D]">
+            <!-- Default illustration kept as a fallback, hidden while the profile photo is available -->
+            <div id="heroDefaultIllustration" class="hidden w-full h-full items-end justify-center relative bg-gradient-to-b from-[#1D2330] via-[#171B23] to-[#14171D]">
               <!-- Subtle ambient rim light -->
               <div class="absolute top-8 w-56 h-56 rounded-full bg-cobalt/20 blur-3xl pointer-events-none"></div>
               <svg viewBox="0 0 400 500" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
