@@ -99,8 +99,15 @@
     /* Portrait Vignette Blend into #14171D */
     .portrait-vignette {
       background:
-        radial-gradient(circle at 50% 42%, rgba(29, 99, 255, 0.16) 0%, rgba(20, 23, 29, 0) 62%),
+        radial-gradient(circle at 50% 42%, rgba(29, 99, 255, 0.14) 0%, rgba(20, 23, 29, 0) 62%),
         linear-gradient(to top, #14171D 4%, rgba(20, 23, 29, 0.45) 28%, rgba(20, 23, 29, 0) 55%);
+    }
+
+    .hero-portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
     }
 
     /* Print Styles for CV / Resume Modal */
@@ -270,38 +277,38 @@
             </div>
 
             <!-- Vignette Overlay for Seamless Blend into #14171D -->
+        <!-- CENTER COLUMN (4 cols on lg): Permanent Studio Developer Portrait -->
+        <div class="lg:col-span-4 flex justify-center">
+          <div class="relative w-full max-w-[340px] sm:max-w-[370px] aspect-[4/5] rounded-3xl overflow-hidden bg-bgSecondary border border-white/[0.08] shadow-2xl">
+            <!-- Permanent Portrait Image (renders profile.jpg from project root) -->
+            <img
+              id="heroPortraitImg"
+              src="profile.jpg"
+              alt="Hanz Wilchard C. Ogatis"
+              class="hero-portrait-img contrast-105 brightness-95"
+              onerror="this.classList.add('hidden'); document.getElementById('heroPortraitFallback').classList.remove('hidden');"
+            />
+
+            <!-- Clean Fallback Monogram Visual (visible only if profile.jpg is missing) -->
+            <div
+              id="heroPortraitFallback"
+              class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#1D2330] via-[#171B23] to-[#14171D]"
+            >
+              <div class="w-24 h-24 rounded-3xl bg-cobalt/15 border border-cobalt/35 text-cobalt flex items-center justify-center font-display font-extrabold text-3xl tracking-tight mb-4">
+                HO
+              </div>
+              <p class="font-display font-bold text-sm text-white mb-1">Hanz Wilchard C. Ogatis</p>
+              <p class="text-xs text-slateMuted font-mono">Save photo as profile.jpg</p>
+            </div>
+
+            <!-- Vignette Overlay for Seamless Blend into #14171D -->
             <div class="absolute inset-0 portrait-vignette pointer-events-none"></div>
 
-            <!-- Subtle Camera Upload Button (LocalStorage Persistence) -->
-            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between z-10">
+            <!-- Location Pill -->
+            <div class="absolute bottom-4 left-4 z-10 pointer-events-none">
               <span class="px-3 py-1 rounded-full bg-bgPrimary/85 backdrop-blur-md border border-white/10 text-[11px] font-medium text-slateBody">
                 San Jose, Antique, PH
               </span>
-
-              <div class="flex items-center gap-1.5">
-                <button
-                  id="resetPhotoBtn"
-                  type="button"
-                  title="Reset Default Portrait"
-                  class="hidden p-2 rounded-full bg-bgPrimary/85 hover:bg-red-500/80 text-white border border-white/15 transition-colors"
-                >
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
-                <label
-                  for="portraitFileInput"
-                  title="Upload your portrait photo (saved locally)"
-                  class="cursor-pointer p-2.5 rounded-full bg-bgPrimary/90 hover:bg-cobalt text-white border border-white/15 shadow-lg transition-colors flex items-center gap-1.5 text-xs font-medium"
-                >
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                  <span class="hidden sm:inline pr-1">Photo</span>
-                </label>
-                <input id="portraitFileInput" type="file" accept="image/*" class="hidden" />
-              </div>
             </div>
           </div>
         </div>
@@ -527,88 +534,37 @@
 
         <!-- Circular Navigation Buttons -->
         <div class="flex items-center gap-3 self-start sm:self-end">
-          <button
-            id="skillPrevBtn"
-            type="button"
-            aria-label="Previous Skills"
-            class="w-12 h-12 rounded-full bg-[#242936] hover:bg-[#2F3647] text-white border border-white/[0.08] flex items-center justify-center transition-all active:scale-95"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-          <button
-            id="skillNextBtn"
-            type="button"
-            aria-label="Next Skills"
-            class="w-12 h-12 rounded-full bg-cobalt hover:bg-cobaltHover text-white shadow-lg shadow-cobalt/25 flex items-center justify-center transition-all active:scale-95"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Interactive Horizontal Card Track (6 Skill Cards) -->
+      <!-- Interactive Horizontal Card Track (7 Data Analyst Skill Cards) -->
       <div
         id="skillsTrack"
         class="flex gap-6 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory pb-4"
       >
-        <!-- Skill 1 -->
+        <!-- Skill 1: Data Analyst -->
         <article class="devx-card snap-start shrink-0 w-[85vw] sm:w-[340px] lg:w-[370px] rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
           <div>
             <div class="w-14 h-14 rounded-2xl bg-cobalt/15 border border-cobalt/30 text-cobalt flex items-center justify-center mb-6">
               <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
               </svg>
             </div>
             <h3 class="font-display font-bold text-xl text-white mb-3">
-              Full-Stack Web Development
+              Data Analyst
             </h3>
             <p class="text-slateBody text-sm leading-relaxed mb-6">
-              Architecting multi-role web portals, RESTful backends, and responsive administrative interfaces tailored for government and enterprise workflows.
+              Exploratory data analysis, KPI monitoring, historical trend evaluation, and actionable reporting to support evidence-based decisions.
             </p>
           </div>
           <div>
             <div class="flex flex-wrap gap-2 mb-5">
-              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">PHP</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Laravel</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">HTML5 / CSS3</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">JavaScript</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">REST APIs</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Exploratory Analysis</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">KPI Monitoring</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Trend Reporting</span>
             </div>
             <div class="w-10 h-1 bg-cobalt rounded-full"></div>
           </div>
         </article>
 
-        <!-- Skill 2 -->
-        <article class="devx-card snap-start shrink-0 w-[85vw] sm:w-[340px] lg:w-[370px] rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
-          <div>
-            <div class="w-14 h-14 rounded-2xl bg-cobalt/15 border border-cobalt/30 text-cobalt flex items-center justify-center mb-6">
-              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-              </svg>
-            </div>
-            <h3 class="font-display font-bold text-xl text-white mb-3">
-              Mobile App Development
-            </h3>
-            <p class="text-slateBody text-sm leading-relaxed mb-6">
-              Building native Android applications with clean XML layouts, real-time cloud synchronization, push notifications, and intuitive mobile UX.
-            </p>
-          </div>
-          <div>
-            <div class="flex flex-wrap gap-2 mb-5">
-              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Android Studio</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Java</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">XML Layouts</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Mobile UI/UX</span>
-            </div>
-            <div class="w-10 h-1 bg-cobalt rounded-full"></div>
-          </div>
-        </article>
-
-        <!-- Skill 3 -->
+        <!-- Skill 2: SQL & Relational Databases -->
         <article class="devx-card snap-start shrink-0 w-[85vw] sm:w-[340px] lg:w-[370px] rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
           <div>
             <div class="w-14 h-14 rounded-2xl bg-cobalt/15 border border-cobalt/30 text-cobalt flex items-center justify-center mb-6">
@@ -617,24 +573,75 @@
               </svg>
             </div>
             <h3 class="font-display font-bold text-xl text-white mb-3">
-              Database Architecture
+              SQL &amp; Relational Databases
             </h3>
             <p class="text-slateBody text-sm leading-relaxed mb-6">
-              Designing normalized relational schemas, batch-level inventory tables, audit trail structures, and real-time NoSQL cloud stores.
+              Writing structured queries, joins, and aggregations in MySQL to extract, validate, and reconcile multi-table operational records.
             </p>
           </div>
           <div>
             <div class="flex flex-wrap gap-2 mb-5">
               <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">MySQL</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Relational ERD</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Firebase RTDB</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">NoSQL</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Complex Joins</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Aggregations</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Data Reconciliation</span>
             </div>
             <div class="w-10 h-1 bg-cobalt rounded-full"></div>
           </div>
         </article>
 
-        <!-- Skill 4 -->
+        <!-- Skill 3: Data Cleaning & Preparation -->
+        <article class="devx-card snap-start shrink-0 w-[85vw] sm:w-[340px] lg:w-[370px] rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-cobalt/15 border border-cobalt/30 text-cobalt flex items-center justify-center mb-6">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-3">
+              Data Cleaning &amp; Preparation
+            </h3>
+            <p class="text-slateBody text-sm leading-relaxed mb-6">
+              Auditing, deduplicating, and standardizing raw transactional logs and batch datasets to ensure high data integrity.
+            </p>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Deduplication</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Data Auditing</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Standardization</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Data Integrity</span>
+            </div>
+            <div class="w-10 h-1 bg-cobalt rounded-full"></div>
+          </div>
+        </article>
+
+        <!-- Skill 4: Statistical Forecasting & Modeling -->
+        <article class="devx-card snap-start shrink-0 w-[85vw] sm:w-[340px] lg:w-[370px] rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-cobalt/15 border border-cobalt/30 text-cobalt flex items-center justify-center mb-6">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-3">
+              Statistical Forecasting &amp; Modeling
+            </h3>
+            <p class="text-slateBody text-sm leading-relaxed mb-6">
+              Applying linear regression and historical consumption analysis to project future demand and prevent stock imbalances.
+            </p>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Linear Regression</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Demand Projection</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Consumption Analysis</span>
+            </div>
+            <div class="w-10 h-1 bg-cobalt rounded-full"></div>
+          </div>
+        </article>
+
+        <!-- Skill 5: BI Dashboards & Visualization -->
         <article class="devx-card snap-start shrink-0 w-[85vw] sm:w-[340px] lg:w-[370px] rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
           <div>
             <div class="w-14 h-14 rounded-2xl bg-cobalt/15 border border-cobalt/30 text-cobalt flex items-center justify-center mb-6">
@@ -643,23 +650,49 @@
               </svg>
             </div>
             <h3 class="font-display font-bold text-xl text-white mb-3">
-              Data Analytics &amp; Forecasting
+              BI Dashboards &amp; Visualization
             </h3>
             <p class="text-slateBody text-sm leading-relaxed mb-6">
-              Implementing Linear Regression consumption forecasting, monthly dose estimations, and executive KPI visualizations for decision-makers.
+              Designing executive decision-support dashboards and clear visual summaries that turn complex metrics into stakeholder insights.
             </p>
           </div>
           <div>
             <div class="flex flex-wrap gap-2 mb-5">
-              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Linear Regression</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Dashboards</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Charting</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Executive Dashboards</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Data Storytelling</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Metric Visuals</span>
             </div>
             <div class="w-10 h-1 bg-cobalt rounded-full"></div>
           </div>
         </article>
 
-        <!-- Skill 5 -->
+        <!-- Skill 6: Excel & Spreadsheets -->
+        <article class="devx-card snap-start shrink-0 w-[85vw] sm:w-[340px] lg:w-[370px] rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-cobalt/15 border border-cobalt/30 text-cobalt flex items-center justify-center mb-6">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-3">
+              Excel &amp; Spreadsheets
+            </h3>
+            <p class="text-slateBody text-sm leading-relaxed mb-6">
+              Building pivot tables, lookup formulas, variance checks, and structured CSV exports for operational tracking and audits.
+            </p>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Pivot Tables</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Lookup Formulas</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Variance Checks</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">CSV Exports</span>
+            </div>
+            <div class="w-10 h-1 bg-cobalt rounded-full"></div>
+          </div>
+        </article>
+
+        <!-- Skill 7: GIS & Spatial Data Analysis -->
         <article class="devx-card snap-start shrink-0 w-[85vw] sm:w-[340px] lg:w-[370px] rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
           <div>
             <div class="w-14 h-14 rounded-2xl bg-cobalt/15 border border-cobalt/30 text-cobalt flex items-center justify-center mb-6">
@@ -669,43 +702,17 @@
               </svg>
             </div>
             <h3 class="font-display font-bold text-xl text-white mb-3">
-              GIS &amp; Spatial Mapping
+              GIS &amp; Spatial Data Analysis
             </h3>
             <p class="text-slateBody text-sm leading-relaxed mb-6">
-              Integrating interactive geospatial maps to visualize Rural Health Unit locations, stock status markers, and inter-facility routing.
+              Mapping geographic facility distributions and location-based metrics with Leaflet and OpenStreetMap for regional planning.
             </p>
           </div>
           <div>
             <div class="flex flex-wrap gap-2 mb-5">
               <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Leaflet.js</span>
               <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">OpenStreetMap</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Facility Routing</span>
-            </div>
-            <div class="w-10 h-1 bg-cobalt rounded-full"></div>
-          </div>
-        </article>
-
-        <!-- Skill 6 -->
-        <article class="devx-card snap-start shrink-0 w-[85vw] sm:w-[340px] lg:w-[370px] rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
-          <div>
-            <div class="w-14 h-14 rounded-2xl bg-cobalt/15 border border-cobalt/30 text-cobalt flex items-center justify-center mb-6">
-              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-              </svg>
-            </div>
-            <h3 class="font-display font-bold text-xl text-white mb-3">
-              Software Engineering &amp; QA
-            </h3>
-            <p class="text-slateBody text-sm leading-relaxed mb-6">
-              Executing full SDLC workflows using Agile Scrum, RBAC authorization, Git version control, and ISO/IEC 25010 software quality testing.
-            </p>
-          </div>
-          <div>
-            <div class="flex flex-wrap gap-2 mb-5">
-              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Agile Scrum</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">RBAC Security</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">ISO/IEC 25010</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Git &amp; GitHub</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/[0.05] text-xs font-medium text-white/90">Spatial Metrics</span>
             </div>
             <div class="w-10 h-1 bg-cobalt rounded-full"></div>
           </div>
@@ -1578,61 +1585,7 @@
   ====================================================================== -->
   <script>
     // -----------------------------------------------------------------------
-    // 1. PORTRAIT UPLOAD & LOCALSTORAGE PERSISTENCE
-    // -----------------------------------------------------------------------
-    const PORTRAIT_STORAGE_KEY = 'hanz_portfolio_portrait_v1';
-    const portraitFileInput = document.getElementById('portraitFileInput');
-    const heroCustomPhoto = document.getElementById('heroCustomPhoto');
-    const heroDefaultIllustration = document.getElementById('heroDefaultIllustration');
-    const resetPhotoBtn = document.getElementById('resetPhotoBtn');
-
-    function applyPortraitPhoto(dataUrl) {
-      if (dataUrl) {
-        heroCustomPhoto.src = dataUrl;
-        heroCustomPhoto.classList.remove('hidden');
-        heroDefaultIllustration.classList.add('hidden');
-        resetPhotoBtn.classList.remove('hidden');
-      } else {
-        heroCustomPhoto.src = '';
-        heroCustomPhoto.classList.add('hidden');
-        heroDefaultIllustration.classList.remove('hidden');
-        resetPhotoBtn.classList.add('hidden');
-      }
-    }
-
-    // Load saved portrait on boot
-    try {
-      const savedPortrait = localStorage.getItem(PORTRAIT_STORAGE_KEY);
-      if (savedPortrait) applyPortraitPhoto(savedPortrait);
-    } catch (err) {
-      console.warn('LocalStorage unavailable:', err);
-    }
-
-    portraitFileInput.addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const result = reader.result;
-        applyPortraitPhoto(result);
-        try {
-          localStorage.setItem(PORTRAIT_STORAGE_KEY, result);
-        } catch (err) {
-          console.warn('Could not persist large portrait image:', err);
-        }
-      };
-      reader.readAsDataURL(file);
-    });
-
-    resetPhotoBtn.addEventListener('click', () => {
-      applyPortraitPhoto(null);
-      try {
-        localStorage.removeItem(PORTRAIT_STORAGE_KEY);
-      } catch (err) {}
-    });
-
-    // -----------------------------------------------------------------------
-    // 2. SLIDE-OVER QUICK-PROFILE DRAWER
+    // 1. SLIDE-OVER QUICK-PROFILE DRAWER
     // -----------------------------------------------------------------------
     const openDrawerBtn = document.getElementById('openDrawerBtn');
     const closeDrawerBtn = document.getElementById('closeDrawerBtn');
