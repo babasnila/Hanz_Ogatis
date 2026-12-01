@@ -42,6 +42,7 @@
 
   <style>
     /* Clean editorial portfolio redesign */
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
     body { background: #f5f6f8; color: #111318; font-family: 'Inter', sans-serif; }
     body > header:not(.redesign-header), body > section:not(.redesign-section) { display: none !important; }
     .redesign-header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.94); border-bottom: 1px solid #e4e7ec; backdrop-filter: blur(14px); }
@@ -52,6 +53,9 @@
     .redesign-links { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); }
     .redesign-links a { color: #4a4d55; font-size: 12px; font-weight: 700; text-transform: uppercase; transition: color .2s; }
     .redesign-links a:hover { color: #145cff; }
+    .redesign-links a.is-active { color: #145cff; }
+    .redesign-menu-toggle { display: none; width: 42px; height: 42px; align-items: center; justify-content: center; border: 1px solid #e1e4ea; background: white; color: #111318; cursor: pointer; }
+    .redesign-menu-toggle svg { width: 20px; height: 20px; }
     .redesign-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 19px; border: 0; background: #145cff; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; transition: background .2s, transform .2s; }
     .redesign-button:hover { background: #0849db; transform: translateY(-1px); }
     .redesign-section { padding: 86px 0; background: #f5f6f8; }
@@ -124,11 +128,21 @@
     .redesign-contact form input, .redesign-contact form select, .redesign-contact form textarea { width: 100%; padding: 11px 12px; border: 1px solid #393c45; border-radius: 0; background: #191b22; color: white; font: 12px 'Inter',sans-serif; }
     .redesign-contact form textarea, .redesign-contact .form-wide { grid-column: 1 / -1; }
     .redesign-footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 24px; margin-top: 42px; border-top: 1px solid #353740; color: #9da2ae; font-size: 10px; }
+    .scroll-progress { position: fixed; z-index: 60; top: 0; left: 0; height: 3px; width: 0; background: #145cff; pointer-events: none; }
+    .back-to-top { position: fixed; z-index: 35; right: 24px; bottom: 24px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: #145cff; color: white; box-shadow: 0 8px 22px #11131822; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s, transform .2s; cursor: pointer; }
+    .back-to-top.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .redesign-button:focus-visible, .redesign-text-link:focus-visible, .redesign-menu-toggle:focus-visible, .filter-btn:focus-visible, .back-to-top:focus-visible, .redesign-links a:focus-visible { outline: 3px solid #86aaff; outline-offset: 3px; }
+    .reveal-item { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+    .reveal-item.is-revealed { opacity: 1; transform: translateY(0); }
+    .project-card { transition: opacity .2s ease, transform .2s ease; }
+    .project-card.is-filter-hidden { display: none; }
     @media (max-width: 760px) {
       .redesign-wrap { width: min(100% - 32px, 600px); }
       .redesign-nav { min-height: 66px; flex-wrap: wrap; padding: 10px 0 4px; }
-      .redesign-links { display: flex; order: 3; width: 100%; justify-content: space-between; gap: 18px; overflow-x: auto; padding: 4px 0 8px; }
-      .redesign-links a { white-space: nowrap; font-size: 10px; }
+      .redesign-menu-toggle { display: inline-flex; }
+      .redesign-links { display: none; position: absolute; top: calc(100% + 1px); left: 0; right: 0; padding: 12px 24px 18px; flex-direction: column; align-items: stretch; gap: 0; background: white; border-bottom: 1px solid #e4e7ec; box-shadow: 0 16px 24px #11131810; }
+      .redesign-links.is-open { display: flex; }
+      .redesign-links a { padding: 12px 0; white-space: nowrap; font-size: 11px; }
       .redesign-button { padding: 10px 12px; }
       .redesign-hero { padding: 42px 0; }
       .redesign-hero-grid, .redesign-services, .redesign-about, .redesign-contact-grid { grid-template-columns: 1fr; gap: 28px; }
@@ -145,6 +159,12 @@
       .redesign-contact form { grid-template-columns: 1fr; }
       .redesign-contact form textarea, .redesign-contact .form-wide { grid-column: auto; }
       .redesign-footer { align-items: flex-start; flex-direction: column; }
+      .back-to-top { right: 16px; bottom: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .reveal-item { opacity: 1; transform: none; }
     }
     /* Base Aesthetic Rules & Custom Scrollbars */
     body {
@@ -235,6 +255,12 @@
         border: none !important;
       }
     }
+    /* Keep the redesigned surfaces readable over legacy theme rules above. */
+    body { background-color: #f5f6f8; color: #111318; }
+    .redesign-heading, .redesign-about h2, .redesign-service h3, .redesign-skill-card h3 { color: #111318; }
+    .redesign-service, .redesign-skill-card, .redesign-chip { transition: background-color .2s ease, border-color .2s ease, transform .2s ease; }
+    .redesign-service:hover, .redesign-skill-card:hover { background: #fff; border-color: #b9caff; transform: translateY(-2px); }
+    .redesign-contact form input:focus, .redesign-contact form select:focus, .redesign-contact form textarea:focus { outline: 2px solid #6d98ff; outline-offset: 1px; border-color: #6d98ff; }
   </style>
 </head>
 <body class="antialiased selection:bg-cobalt selection:text-white">
@@ -242,10 +268,15 @@
   <header class="redesign-header">
     <div class="redesign-wrap redesign-nav">
       <a href="#home" class="redesign-brand" aria-label="Hanz Ogatis home">H<span>.</span></a>
-      <nav class="redesign-links" aria-label="Main navigation">
+      <nav id="mainNav" class="redesign-links" aria-label="Main navigation">
         <a href="#home">Home</a><a href="#projects">Portfolio</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
       </nav>
-      <a href="#contact" class="redesign-button">Let’s Talk <span aria-hidden="true">↗</span></a>
+      <div style="display:flex;align-items:center;gap:10px">
+        <a href="#contact" class="redesign-button">Let’s Talk <span aria-hidden="true">↗</span></a>
+        <button id="mobileMenuToggle" class="redesign-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mainNav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -288,6 +319,7 @@
             <button type="button" data-filter="mobile" class="filter-btn">Mobile</button>
           </div>
         </div>
+        <p id="projectFilterStatus" aria-live="polite" style="margin:-14px 0 18px;color:#737782;font-size:11px">Showing all projects</p>
         <div id="projectsGrid" class="redesign-projects">
           <article data-category="capstone web" class="project-card redesign-project">
             <div class="redesign-project-art dark"><div class="redesign-screen"><div class="redesign-screen-top"><span>PHO SUPPLY PORTAL</span><span>LIVE DATA</span></div><div class="redesign-screen-bars"><i></i><i></i><i></i></div></div></div>
@@ -361,6 +393,9 @@
       </div>
     </section>
   </main>
+
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top">↑</button>
 
   <!-- =====================================================================
        1. TOP NAVIGATION BAR
@@ -1873,9 +1908,11 @@
     const projectCards = document.querySelectorAll('.project-card');
 
     filterButtons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', btn.classList.contains('bg-cobalt') ? 'true' : 'false');
       btn.addEventListener('click', () => {
         const filter = btn.dataset.filter;
         filterButtons.forEach((b) => {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
           b.classList.remove('bg-cobalt', 'text-white');
           b.classList.add('bg-cardSurface', 'text-slateBody', 'border', 'border-white/[0.08]');
         });
@@ -1884,12 +1921,11 @@
 
         projectCards.forEach((card) => {
           const categories = card.dataset.category || '';
-          if (filter === 'all' || categories.includes(filter)) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
+          card.classList.toggle('is-filter-hidden', filter !== 'all' && !categories.split(/\s+/).includes(filter));
         });
+        const visibleCount = [...document.querySelectorAll('#projectsGrid .redesign-project')]
+          .filter((card) => !card.classList.contains('is-filter-hidden')).length;
+        document.getElementById('projectFilterStatus').textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'project' : 'projects'}`;
       });
     });
 
@@ -2349,9 +2385,86 @@
       internshipContactForm.reset();
     });
 
+    // Mobile navigation controls
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const mainNav = document.getElementById('mainNav');
+    function setMobileMenu(open) {
+      mobileMenuToggle.setAttribute('aria-expanded', String(open));
+      mobileMenuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      mainNav.classList.toggle('is-open', open);
+      mobileMenuToggle.innerHTML = open
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="m6 6 12 12M18 6 6 18" /></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" /></svg>';
+    }
+    mobileMenuToggle.addEventListener('click', () => {
+      setMobileMenu(mobileMenuToggle.getAttribute('aria-expanded') !== 'true');
+    });
+    mainNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMobileMenu(false));
+    });
+    document.addEventListener('click', (event) => {
+      if (!mainNav.contains(event.target) && !mobileMenuToggle.contains(event.target)) setMobileMenu(false);
+    });
+
+    // Keep the current section highlighted in the navigation
+    const navLinks = [...mainNav.querySelectorAll('a[href^="#"]')];
+    const observedSections = navLinks
+      .map((link) => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+    if ('IntersectionObserver' in window) {
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach((link) => {
+            const active = link.getAttribute('href') === `#${entry.target.id}`;
+            link.classList.toggle('is-active', active);
+            if (active) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          });
+        });
+      }, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
+      observedSections.forEach((section) => sectionObserver.observe(section));
+    }
+
+    // Subtle section reveals, scroll progress, and a back-to-top shortcut
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.redesign-section:not(.redesign-hero), .redesign-project, .redesign-service, .redesign-skill-card').forEach((element) => {
+        element.classList.add('reveal-item');
+        revealObserver.observe(element);
+      });
+    }
+
+    const scrollProgress = document.getElementById('scrollProgress');
+    const backToTop = document.getElementById('backToTop');
+    let scrollUpdatePending = false;
+    function updateScrollUI() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      scrollProgress.style.width = `${progress}%`;
+      backToTop.classList.toggle('is-visible', window.scrollY > 420);
+      scrollUpdatePending = false;
+    }
+    window.addEventListener('scroll', () => {
+      if (scrollUpdatePending) return;
+      scrollUpdatePending = true;
+      window.requestAnimationFrame(updateScrollUI);
+    }, { passive: true });
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+    updateScrollUI();
+
     // Global Escape Key Handler for Modals & Drawer
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        setMobileMenu(false);
         closeProfileDrawer();
         closeProjectModal();
         closeResumeModal();
